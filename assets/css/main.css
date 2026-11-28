@@ -342,6 +342,7 @@ body:not(.has-hero) .site-main { padding-top: calc(var(--topbar-h) + var(--heade
 .logo--dark { font-size: 26px; }
 .drawer { overflow-y: auto; }
 .drawer__nav { padding: 24px; }
+.drawer__mark { display: block; width: auto; height: 100px; margin: 0; }
 .drawer__nav a { transition: color .2s; }
 .drawer__nav a:hover { color: var(--c-green); }
 .drawer__nav > ul > li > a { display: block; padding: 12px 0; font: 600 28px/1.1 var(--f-serif); border-bottom: 1px solid var(--c-line); }

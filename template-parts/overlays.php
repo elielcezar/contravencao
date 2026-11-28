@@ -13,6 +13,7 @@ defined( 'ABSPATH' ) || exit;
 		<button class="icon-btn" type="button" data-close aria-label="Fechar"><?php echo cv_icon( 'close' ); // phpcs:ignore ?></button>
 	</div>
 	<nav class="drawer__nav" aria-label="Menu">
+		<img class="drawer__mark" src="<?php echo esc_url( CV_URI . '/assets/images/macaco.svg' ); ?>" alt="" width="84" height="100">
 		<?php
 		if ( has_nav_menu( 'primary' ) ) {
 			wp_nav_menu( [ 'theme_location' => 'primary', 'container' => false, 'depth' => 2 ] );

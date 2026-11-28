@@ -21,7 +21,7 @@ add_action( 'woocommerce_after_main_content', function () {
 }, 10 );
 
 /* ---------- Listagem ---------- */
-add_filter( 'loop_shop_per_page', fn() => 12 );
+add_filter( 'loop_shop_per_page', fn() => 25 );
 add_filter( 'woocommerce_output_related_products_args', function ( $args ) {
 	$args['posts_per_page'] = 4;
 	$args['columns']        = 4;
