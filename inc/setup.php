@@ -14,7 +14,7 @@ add_action( 'after_setup_theme', function () {
 	add_theme_support( 'custom-logo', [ 'height' => 80, 'width' => 400, 'flex-width' => true, 'flex-height' => true ] );
 	add_theme_support( 'responsive-embeds' );
 
-	// WooCommerce: miniatura 5:7 (= 3:4.2 do protótipo).
+	// WooCommerce: miniatura 1:1 (corte definido no Personalizador).
 	add_theme_support( 'woocommerce', [
 		'thumbnail_image_width' => 600,
 		'single_image_width'    => 900,

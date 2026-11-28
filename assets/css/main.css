@@ -27,7 +27,7 @@
   --topbar-h: 44px;
   --header-h: 86px;
   --ease: cubic-bezier(.22, .61, .36, 1);
-  --card-ratio: 5 / 7; /* = 3:4.2 do protótipo; troque aqui se as fotos dos bonés forem 1:1 ou 4:5 */
+  --card-ratio: 1 / 1; /* fotos de fornecedor são quadradas; acompanha o corte 1:1 do WooCommerce */
   --admin-bar: 0px;
 }
 .admin-bar { --admin-bar: 32px; }
