@@ -43,6 +43,7 @@ add_action( 'wp_enqueue_scripts', function () {
 			'wishAdded'   => 'Adicionado à lista de desejos',
 			'wishRemoved' => 'Removido da lista de desejos',
 			'error'       => 'Não foi possível concluir. Tente de novo.',
+			'linkCopied'  => 'Link copiado',
 		],
 	] );
 } );

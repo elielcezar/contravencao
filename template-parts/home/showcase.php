@@ -21,13 +21,14 @@ if ( ! cv_enabled( "{$p}_enabled" ) ) {
 }
 
 $title = cv_field( "{$p}_title", '' );
-$limit = (int) cv_field( "{$p}_limit", 8 );
+$limit  = (int) cv_field( "{$p}_limit", 12 );
+$random = cv_enabled( "{$p}_random" );
 $tabs  = cv_field( "{$p}_tabs", [] );
 
 // Monta os painéis e descarta abas sem produto.
 $panels = [];
 foreach ( $tabs as $tab ) {
-	$products = cv_showcase_products( $tab[ "{$p}_tab_source" ] ?? 'category', $tab[ "{$p}_tab_cat" ] ?? 0, $limit );
+	$products = cv_showcase_products( $tab[ "{$p}_tab_source" ] ?? 'category', $tab[ "{$p}_tab_cat" ] ?? 0, $limit, $random );
 	if ( $products ) {
 		$panels[] = [ 'label' => $tab[ "{$p}_tab_label" ], 'products' => $products ];
 	}

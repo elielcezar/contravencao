@@ -48,7 +48,8 @@ function cv_acf_showcase( string $prefix, string $label ): array {
 		cv_tab( $label ),
 		cv_f( 'true_false', "{$p}_enabled", 'Exibir seção', [ 'ui' => 1, 'default_value' => 1 ] ),
 		cv_f( 'text', "{$p}_title", 'Título' ),
-		cv_f( 'number', "{$p}_limit", 'Produtos por aba', [ 'default_value' => 8, 'min' => 2, 'max' => 16 ] ),
+		cv_f( 'number', "{$p}_limit", 'Produtos por aba', [ 'default_value' => 12, 'min' => 2, 'max' => 24 ] ),
+		cv_f( 'true_false', "{$p}_random", 'Ordem aleatória', [ 'ui' => 1, 'default_value' => 1, 'instructions' => 'Sorteia os produtos de cada aba a cada carregamento da página.' ] ),
 		cv_f( 'repeater', "{$p}_tabs", 'Abas', [
 			'layout'       => 'block',
 			'button_label' => 'Adicionar aba',
@@ -60,6 +61,7 @@ function cv_acf_showcase( string $prefix, string $label ): array {
 					'wrapper' => [ 'width' => 30 ],
 					'choices' => [
 						'category' => 'Categoria',
+						'all'      => 'Todos os produtos',
 						'latest'   => 'Lançamentos',
 						'popular'  => 'Mais vendidos',
 						'sale'     => 'Em promoção',
@@ -163,7 +165,6 @@ function cv_acf_general_group(): array {
 
 			cv_tab( 'Rodapé' ),
 			cv_f( 'text', 'footer_copyright', 'Copyright', [ 'instructions' => 'Use {ano} para o ano atual.' ] ),
-			cv_f( 'text', 'footer_payments', 'Formas de pagamento', [ 'instructions' => 'Separadas por vírgula.' ] ),
 		],
 	];
 }

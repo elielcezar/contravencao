@@ -121,10 +121,12 @@ function cv_card_button( WC_Product $product ): string {
 /* ---------- Vitrines da home ---------- */
 
 /** Busca produtos para uma aba da vitrine. */
-function cv_showcase_products( string $source, $cat_id, int $limit ): array {
+function cv_showcase_products( string $source, $cat_id, int $limit, bool $random = false ): array {
 	$args = [ 'status' => 'publish', 'limit' => $limit, 'visibility' => 'catalog' ];
 
 	switch ( $source ) {
+		case 'all':
+			break;
 		case 'latest':
 			$args += [ 'orderby' => 'date', 'order' => 'DESC' ];
 			break;
@@ -147,6 +149,10 @@ function cv_showcase_products( string $source, $cat_id, int $limit ): array {
 				return [];
 			}
 			$args += [ 'category' => [ $term->slug ], 'orderby' => 'menu_order', 'order' => 'ASC' ];
+	}
+	if ( $random ) {
+		$args['orderby'] = 'rand';
+		unset( $args['order'] );
 	}
 	return wc_get_products( $args );
 }

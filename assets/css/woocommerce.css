@@ -309,3 +309,11 @@ legend { margin-bottom: 14px; font-family: var(--f-grotesk); font-size: 18px; fo
   .u-columns.col2-set, #customer_login, .woocommerce-Addresses { grid-template-columns: 1fr; gap: 40px; }
   .shop-toolbar { flex-direction: column; align-items: flex-start; }
 }
+
+/* Compartilhar (inc/share.php) */
+.product-share { display: flex; align-items: center; gap: 14px; margin-top: 24px; flex-wrap: wrap; }
+.product-share__label { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; }
+.product-share__list { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.product-share__btn { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid var(--c-line); border-radius: 50%; background: none; color: var(--c-text); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.product-share__btn svg { width: 18px; height: 18px; }
+.product-share__btn:hover, .product-share__btn:focus-visible { background: var(--c-text); border-color: var(--c-text); color: var(--c-white); }

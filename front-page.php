@@ -17,7 +17,7 @@ get_header();
 	get_template_part( 'template-parts/home/statement' );
 	get_template_part( 'template-parts/home/testimonials' );
 	get_template_part( 'template-parts/home/editorial' );
-	get_template_part( 'template-parts/home/marquee', null, [ 'field' => 'marquee_2', 'reverse' => true ] );
+	get_template_part( 'template-parts/home/marquee', null, [ 'field' => 'marquee_2' ] );
 	get_template_part( 'template-parts/home/blog' );
 	?>
 </main>
