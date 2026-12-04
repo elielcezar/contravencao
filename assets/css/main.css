@@ -319,6 +319,9 @@ body:not(.has-hero) .site-main { padding-top: calc(var(--topbar-h) + var(--heade
 .footer-col--seals img { display: block; height: auto; }
 .footer-col h4 { font-family: var(--f-grotesk); font-size: 13px; font-weight: 600; color: var(--c-white); margin-bottom: 16px; }
 .footer-col li + li { margin-top: 6px; }
+.footer-col--contact h4 { margin-bottom: 6px; }
+.footer-col--contact p { line-height: 1.6; }
+.footer-col--contact p + h4 { margin-top: 20px; }
 .footer-col a:hover { color: var(--c-beige); }
 .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 32px 0; border-top: 1px solid #222; font-size: 11px; flex-wrap: wrap; }
 .footer-wordmark {
@@ -387,12 +390,26 @@ body:not(.has-hero) .site-main { padding-top: calc(var(--topbar-h) + var(--heade
 }
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 .to-top {
-  position: fixed; right: 24px; bottom: 24px; z-index: 40; display: grid; place-items: center;
+  position: fixed; right: 31px; bottom: 92px; z-index: 40; display: grid; place-items: center; /* acima do botão do WhatsApp */
   width: 42px; height: 42px; border-radius: 50%; background: var(--c-white); color: var(--c-text);
   box-shadow: 0 4px 18px rgba(0,0,0,.12); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s;
 }
 .to-top svg { width: 16px; height: 16px; transform: rotate(180deg); }
 .to-top.is-visible { opacity: 1; visibility: visible; }
+
+/* ---------- WhatsApp flutuante ---------- */
+.wa-float {
+  position: fixed; right: 24px; bottom: 24px; z-index: 40; display: grid; place-items: center;
+  width: 56px; height: 56px; border-radius: 50%; background: #25d366; color: var(--c-white);
+  box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); animation: wa-pulse 2.4s ease-out infinite; transition: transform .2s var(--ease);
+}
+.wa-float svg { width: 30px; height: 30px; }
+.wa-float:hover, .wa-float:focus-visible { transform: scale(1.06); }
+@keyframes wa-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); }
+  70%  { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
 
 /* ---------- Reveal ao rolar ---------- */
 .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
@@ -448,6 +465,7 @@ body:not(.has-hero) .site-main { padding-top: calc(var(--topbar-h) + var(--heade
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .wa-float { animation: none; box-shadow: 0 4px 18px rgba(37, 211, 102, .4); }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   .marquee__track { animation: none; }
 }

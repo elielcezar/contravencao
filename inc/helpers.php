@@ -95,3 +95,15 @@ function cv_logo( string $class = 'logo' ): void {
 	}
 	printf( '<a href="%s" class="%s" rel="home">%s</a>', $home, esc_attr( $class ), esc_html( mb_strtoupper( $name ) ) );
 }
+
+/** Link wa.me do WhatsApp da loja (campo footer_whatsapp em Contravenção > Geral > Rodapé). */
+function cv_whatsapp_url(): string {
+	$digits = preg_replace( '/\D/', '', (string) cv_field( 'footer_whatsapp', '(41) 99963-1609' ) );
+	if ( ! $digits ) {
+		return '';
+	}
+	if ( strlen( $digits ) <= 11 ) {
+		$digits = '55' . $digits; // DDI do Brasil
+	}
+	return 'https://wa.me/' . $digits;
+}

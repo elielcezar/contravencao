@@ -317,3 +317,7 @@ legend { margin-bottom: 14px; font-family: var(--f-grotesk); font-size: 18px; fo
 .product-share__btn { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid var(--c-line); border-radius: 50%; background: none; color: var(--c-text); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
 .product-share__btn svg { width: 18px; height: 18px; }
 .product-share__btn:hover, .product-share__btn:focus-visible { background: var(--c-text); border-color: var(--c-text); color: var(--c-white); }
+
+/* Atalho de edição (só para quem pode editar) */
+.product-edit-link { display: inline-block; margin-bottom: 12px; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; color: var(--c-muted); text-decoration: underline; text-underline-offset: 3px; }
+.product-edit-link:hover { color: var(--c-text); }

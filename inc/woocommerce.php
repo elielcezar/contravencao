@@ -412,3 +412,15 @@ add_action( 'woocommerce_after_add_to_cart_button', function () {
 		echo cv_wishlist_button( $product->get_id(), 'single-wish' ); // phpcs:ignore
 	}
 } );
+
+// Atalho "Editar produto" na página do produto, só para quem pode editar (admin, gerente da loja).
+add_action( 'woocommerce_single_product_summary', function () {
+	$id = get_the_ID();
+	if ( ! $id || ! current_user_can( 'edit_post', $id ) ) {
+		return;
+	}
+	$link = get_edit_post_link( $id );
+	if ( $link ) {
+		printf( '<a class="product-edit-link" href="%s">Editar produto</a>', esc_url( $link ) );
+	}
+}, 1 );

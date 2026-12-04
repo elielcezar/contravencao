@@ -164,6 +164,9 @@ function cv_acf_general_group(): array {
 			cv_f( 'number', 'pay_min_installment', 'Parcela mínima (R$)', [ 'default_value' => 0, 'min' => 0, 'instructions' => '0 = sem mínimo.', 'wrapper' => [ 'width' => 50 ] ] ),
 
 			cv_tab( 'Rodapé' ),
+			cv_f( 'text', 'footer_whatsapp', 'WhatsApp (SAC)', [ 'default_value' => '(41) 99963-1609', 'instructions' => 'Com DDD. Vira link para o WhatsApp.', 'wrapper' => [ 'width' => 33 ] ] ),
+			cv_f( 'email', 'footer_email', 'E-mail', [ 'default_value' => 'contato@contravencao.com', 'wrapper' => [ 'width' => 33 ] ] ),
+			cv_f( 'text', 'footer_hours', 'Horário de atendimento', [ 'default_value' => 'Segunda à Sexta das 9h às 19h', 'wrapper' => [ 'width' => 34 ] ] ),
 			cv_f( 'text', 'footer_copyright', 'Copyright', [ 'instructions' => 'Use {ano} para o ano atual.' ] ),
 		],
 	];

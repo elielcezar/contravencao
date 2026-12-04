@@ -16,7 +16,26 @@ $copyright = str_replace( '{ano}', wp_date( 'Y' ), cv_field( 'footer_copyright',
 					<img class="footer-mark" src="<?php echo esc_url( CV_URI . '/assets/images/macaco.svg' ); ?>" alt="" width="84" height="100" loading="lazy">
 				</a>
 			</div>
-			<?php foreach ( [ 'footer-1', 'footer-2', 'footer-3' ] as $loc ) : ?>
+			<?php
+			$whats = cv_field( 'footer_whatsapp', '(41) 99963-1609' );
+			$email = cv_field( 'footer_email', 'contato@contravencao.com' );
+			$hours = cv_field( 'footer_hours', 'Segunda à Sexta das 9h às 19h' );
+			?>
+			<div class="footer-col footer-col--contact">
+				<?php if ( $whats ) : ?>
+					<h4>Fale por WhatsApp</h4>
+					<p>SAC<br><a href="<?php echo esc_url( cv_whatsapp_url() ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $whats ); ?></a></p>
+				<?php endif; ?>
+				<?php if ( $email ) : ?>
+					<h4>Fale por e-mail</h4>
+					<p><a href="<?php echo esc_url( 'mailto:' . antispambot( $email ) ); ?>"><?php echo esc_html( antispambot( $email ) ); ?></a></p>
+				<?php endif; ?>
+				<?php if ( $hours ) : ?>
+					<h4>Horário de atendimento</h4>
+					<p><?php echo esc_html( $hours ); ?></p>
+				<?php endif; ?>
+			</div>
+			<?php foreach ( [ 'footer-2', 'footer-3' ] as $loc ) : ?>
 				<?php if ( has_nav_menu( $loc ) ) : ?>
 					<div class="footer-col">
 						<h4><?php echo esc_html( cv_menu_title( $loc ) ); ?></h4>

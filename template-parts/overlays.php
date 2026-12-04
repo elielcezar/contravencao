@@ -50,4 +50,7 @@ defined( 'ABSPATH' ) || exit;
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<?php if ( $cv_wa = cv_whatsapp_url() ) : ?>
+	<a class="wa-float" href="<?php echo esc_url( $cv_wa ); ?>" target="_blank" rel="noopener" aria-label="Fale com a gente no WhatsApp"><?php echo cv_icon( 'whatsapp' ); // phpcs:ignore ?></a>
+<?php endif; ?>
 <button class="to-top" id="toTop" type="button" aria-label="Voltar ao topo"><?php echo cv_icon( 'chevron' ); // phpcs:ignore ?></button>
