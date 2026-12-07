@@ -2,8 +2,9 @@
 /**
  * ACF Pro: páginas de opções e campos (registrados em PHP, versionados com o tema).
  *
- * Contravenção > Home  → seções da home
- * Contravenção > Geral → topbar, rodapé
+ * Menu do tema (nome da loja) > Home       → seções da home
+ * Menu do tema (nome da loja) > Geral      → topbar, pagamento, frete grátis, rodapé
+ * Menu do tema (nome da loja) > Identidade → logotipo, cores, fontes, selos (inc/brand.php)
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -14,8 +15,8 @@ add_action( 'acf/init', function () {
 	}
 
 	acf_add_options_page( [
-		'page_title' => 'Contravenção',
-		'menu_title' => 'Contravenção',
+		'page_title' => get_bloginfo( 'name' ) ?: 'Loja',
+		'menu_title' => get_bloginfo( 'name' ) ?: 'Loja',
 		'menu_slug'  => 'cv-options',
 		'capability' => 'edit_theme_options',
 		'icon_url'   => 'dashicons-store',

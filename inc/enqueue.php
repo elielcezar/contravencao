@@ -9,13 +9,13 @@ add_action( 'wp_enqueue_scripts', function () {
 	// Versão = data de modificação do arquivo: nunca serve CSS/JS velho do cache.
 	$ver = fn( string $rel ) => (string) ( filemtime( CV_DIR . $rel ) ?: CV_VERSION );
 
-	wp_enqueue_style(
-		'cv-fonts',
-		'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Instrument+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap',
-		[],
-		null
-	);
-	wp_enqueue_style( 'cv-main', CV_URI . '/assets/css/main.css', [ 'cv-fonts' ], $ver( '/assets/css/main.css' ) );
+	// Fontes: menu do tema > Identidade > Fontes (um ou mais links).
+	$fonts = [];
+	foreach ( cv_brand_fonts_urls() as $i => $url ) {
+		$fonts[] = $handle = $i ? 'cv-fonts-' . ( $i + 1 ) : 'cv-fonts';
+		wp_enqueue_style( $handle, $url, [], null );
+	}
+	wp_enqueue_style( 'cv-main', CV_URI . '/assets/css/main.css', $fonts, $ver( '/assets/css/main.css' ) );
 
 	$deps = [];
 	if ( class_exists( 'WooCommerce' ) ) {

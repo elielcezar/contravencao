@@ -61,15 +61,13 @@ function cv_kses_inline( string $text ): string {
 }
 
 /**
- * Lettering da marca (assets/images/logo.svg) inline, em currentColor:
- * herda a cor do contexto (branco sobre o hero, preto no header fixo etc.).
- * logo.svg é a versão monocromática de contravencao-lettering.svg.
+ * Lettering da marca inline, em currentColor: herda a cor do contexto (branco sobre
+ * o hero, preto no header fixo etc.). Vem de Identidade > Logotipo; sem ele, ''.
  */
 function cv_lettering( string $class = '' ): string {
 	static $svg = null;
 	if ( $svg === null ) {
-		$file = CV_DIR . '/assets/images/logo.svg';
-		$svg  = is_readable( $file ) ? trim( (string) file_get_contents( $file ) ) : '';
+		$svg = function_exists( 'cv_brand_logo_svg' ) ? cv_brand_logo_svg() : '';
 	}
 	if ( $svg === '' ) {
 		return '';

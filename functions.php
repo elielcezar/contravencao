@@ -1,6 +1,6 @@
 <?php
 /**
- * Contravenção — bootstrap do tema.
+ * Bootstrap do tema (identidade da loja em inc/brand.php).
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -14,6 +14,8 @@ require CV_DIR . '/inc/setup.php';
 require CV_DIR . '/inc/enqueue.php';
 require CV_DIR . '/inc/menus.php';
 require CV_DIR . '/inc/acf.php';
+require CV_DIR . '/inc/brand.php';
+require CV_DIR . '/inc/dashboard.php';
 
 if ( class_exists( 'WooCommerce' ) ) {
 	require CV_DIR . '/inc/woocommerce.php';

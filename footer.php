@@ -5,17 +5,17 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$copyright = str_replace( '{ano}', wp_date( 'Y' ), cv_field( 'footer_copyright', '© {ano} Contravenção. Todos os direitos reservados.' ) );
+$copyright = str_replace( '{ano}', wp_date( 'Y' ), cv_field( 'footer_copyright', '© {ano} ' . get_bloginfo( 'name' ) . '. Todos os direitos reservados.' ) );
 ?>
 
 <footer class="site-footer">
 	<div class="container">
 		<div class="footer-cols">
-			<div class="footer-col footer-col--brand">
-				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
-					<img class="footer-mark" src="<?php echo esc_url( CV_URI . '/assets/images/macaco-footer.png' ); ?>" alt="" width="350" height="402" loading="lazy">
-				</a>
-			</div>
+			<?php if ( $cv_mark = cv_brand_mark( 'footer', 'footer-mark' ) ) : ?>
+				<div class="footer-col footer-col--brand">
+					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"><?php echo $cv_mark; // phpcs:ignore ?></a>
+				</div>
+			<?php endif; ?>
 			<?php
 			$whats = cv_field( 'footer_whatsapp', '(41) 99963-1609' );
 			$email = cv_field( 'footer_email', 'contato@contravencao.com' );
@@ -49,13 +49,9 @@ $copyright = str_replace( '{ano}', wp_date( 'Y' ), cv_field( 'footer_copyright',
 					printf( '<img src="%s" alt="%s" width="%d" height="%d" loading="lazy">', esc_url( CV_URI . '/assets/images/' . $file ), esc_attr( $alt ), $w, $h );
 				};
 				?>
-				<div class="footer-seals">
-					<?php
-					$img( 'selo_Footer.png', 'Loja confiável — Yourviews', 88, 91 );
-					$img( 'selo_google.png', 'Google Safe Browsing', 118, 36 );
-					$img( 'selo_selo_lojaprotegida.gif', 'Loja protegida', 130, 38 );
-					?>
-				</div>
+				<?php if ( $cv_seals = cv_brand_seals() ) : ?>
+					<div class="footer-seals"><?php echo $cv_seals; // phpcs:ignore ?></div>
+				<?php endif; ?>
 				<div class="footer-pay" aria-label="Formas de pagamento">
 					<?php
 					$img( 'selo_pag_peqpix.png', 'Pix', 45, 36 );

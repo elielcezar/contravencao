@@ -32,4 +32,26 @@
 
 	acf.addAction('new_field/type=image', setup);
 	acf.addAction('new_field/type=file', setup);
+
+	/*
+	 * Abas com endereço: ...&page=cv-general#frete-gratis abre a aba "Frete grátis"
+	 * (links do painel, inc/dashboard.php). Trocar de aba atualiza o #, então
+	 * recarregar a página mantém a aba.
+	 */
+	const TAB = 'field_cv_tab_';
+
+	function openTabFromHash() {
+		const slug = decodeURIComponent(location.hash.slice(1));
+		if (!slug) return;
+		const $btn = $('.acf-tab-button[data-key="' + TAB + slug.replace(/"/g, '') + '"]').first();
+		if ($btn.length && !$btn.parent().hasClass('active')) $btn.trigger('click');
+	}
+
+	acf.addAction('ready', () => setTimeout(openTabFromHash, 0));
+	$(window).on('hashchange', openTabFromHash);
+
+	$(document).on('click', '.acf-tab-button', function () {
+		const key = String($(this).data('key') || '');
+		if (key.indexOf(TAB) === 0) history.replaceState(null, '', '#' + key.slice(TAB.length));
+	});
 })(jQuery);
