@@ -13,7 +13,7 @@ $copyright = str_replace( '{ano}', wp_date( 'Y' ), cv_field( 'footer_copyright',
 		<div class="footer-cols">
 			<div class="footer-col footer-col--brand">
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
-					<img class="footer-mark" src="<?php echo esc_url( CV_URI . '/assets/images/macaco.svg' ); ?>" alt="" width="84" height="100" loading="lazy">
+					<img class="footer-mark" src="<?php echo esc_url( CV_URI . '/assets/images/macaco-footer.png' ); ?>" alt="" width="350" height="402" loading="lazy">
 				</a>
 			</div>
 			<?php

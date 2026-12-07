@@ -163,6 +163,13 @@ function cv_acf_general_group(): array {
 			cv_f( 'number', 'pay_installments', 'Parcelas sem juros', [ 'default_value' => 6, 'min' => 1, 'max' => 12, 'wrapper' => [ 'width' => 50 ] ] ),
 			cv_f( 'number', 'pay_min_installment', 'Parcela mínima (R$)', [ 'default_value' => 0, 'min' => 0, 'instructions' => '0 = sem mínimo.', 'wrapper' => [ 'width' => 50 ] ] ),
 
+			cv_tab( 'Frete grátis' ),
+			cv_f( 'message', 'ship_info', '', [ 'message' => 'Caixinha na página do produto. Ela só aparece quando há o método "Frete grátis" ativo em WooCommerce > Configurações > Entrega, e as regras (valor mínimo, regiões) vêm de lá.' ] ),
+			cv_f( 'text', 'ship_title', 'Título', [ 'default_value' => 'Frete grátis' ] ),
+			cv_f( 'text', 'ship_text_free', 'Texto: o produto já tem frete grátis', [ 'default_value' => 'Este produto tem frete grátis.', 'instructions' => 'Quando não há valor mínimo ou o preço do produto já passa dele.', 'wrapper' => [ 'width' => 50 ] ] ),
+			cv_f( 'text', 'ship_text_min', 'Texto: abaixo do valor mínimo', [ 'default_value' => 'Em compras acima de {valor}.', 'instructions' => 'Use {valor} para o valor mínimo configurado no WooCommerce.', 'wrapper' => [ 'width' => 50 ] ] ),
+			cv_f( 'text', 'ship_text_partial', 'Complemento: regiões sem frete grátis', [ 'default_value' => 'Consulte sua região no carrinho.', 'instructions' => 'Entra no fim do texto quando alguma zona de entrega não tem frete grátis. Deixe em branco para não mostrar.' ] ),
+
 			cv_tab( 'Rodapé' ),
 			cv_f( 'text', 'footer_whatsapp', 'WhatsApp (SAC)', [ 'default_value' => '(41) 99963-1609', 'instructions' => 'Com DDD. Vira link para o WhatsApp.', 'wrapper' => [ 'width' => 33 ] ] ),
 			cv_f( 'email', 'footer_email', 'E-mail', [ 'default_value' => 'contato@contravencao.com', 'wrapper' => [ 'width' => 33 ] ] ),

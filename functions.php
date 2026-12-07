@@ -20,4 +20,5 @@ if ( class_exists( 'WooCommerce' ) ) {
 	require CV_DIR . '/inc/wishlist.php';
 	require CV_DIR . '/inc/product-video.php';
 	require CV_DIR . '/inc/share.php';
+	require CV_DIR . '/inc/free-shipping.php';
 }

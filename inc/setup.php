@@ -62,6 +62,11 @@ add_filter( 'body_class', function ( $classes ) {
 remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 remove_action( 'wp_print_styles', 'print_emoji_styles' );
 
+// Verificação de domínio do Facebook / Meta Business.
+add_action( 'wp_head', function () {
+	echo '<meta name="facebook-domain-verification" content="i0xse2x0g4yansw2oob1tpsw9plikr" />' . "\n";
+}, 1 );
+
 // Resumo mais curto nos cards de blog.
 add_filter( 'excerpt_length', fn() => 22 );
 add_filter( 'excerpt_more', fn() => '…' );

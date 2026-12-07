@@ -15,5 +15,6 @@
 	<symbol id="i-x" viewBox="0 0 24 24"><path d="M4.5 4h4l11 16h-4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M19 4l-6.2 7M5 20l6.2-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
 	<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
 	<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v8h14v-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+	<symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 5.5h11V15h-11zM13.5 9h4l3 3.2V15h-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7" cy="17.6" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="17.6" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
 	<symbol id="i-star"viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></symbol>
 </svg>
