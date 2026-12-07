@@ -29,6 +29,11 @@ add_action( 'wp_dashboard_setup', function () {
 	add_meta_box( 'cv_dash_home', 'Home', 'cv_dash_home', 'dashboard', 'column4', 'default' );
 }, 100 );
 
+// Fundo branco em todo o admin (o padrão é cinza #f0f0f1).
+add_action( 'admin_head', function () {
+	echo '<style>html.wp-toolbar, body.wp-admin, #wpwrap, #wpcontent, #wpbody { background: #fff; }</style>';
+} );
+
 add_action( 'admin_head-index.php', function () {
 	echo '<style>
 		.cv-dash p { margin: 0 0 10px; }
@@ -96,7 +101,6 @@ function cv_dash_items(): array {
 	$add   = static function ( string $state, string $title, string $detail, string $url ) use ( &$items ) {
 		$items[] = compact( 'state', 'title', 'detail', 'url' );
 	};
-	$brand   = cv_dash_url( 'cv-brand' );
 	$general = 'cv-general';
 
 	// Identidade
